@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card mb-3">
+    <h2>Search Posts</h2>
+    
+    <form method="GET" action="{{ url_for('search') }}" style="display: flex; margin-top: 1rem;">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search posts..." style="border-radius: 4px 0 0 4px;">
+        <button type="submit" class="btn" style="border-radius: 0 4px 4px 0;">Search</button>
+    </form>
+</div>
+
+{% if results %}
+    <h3 class="mb-2">Search Results for "{{ query }}"</h3>
+    <div class="grid">
+        {% for post in results %}
+            <div class="card">
+                <h4>{{ post[1] }}</h4>
+                <p>{{ post[2] }}</p>
+                <p class="text-muted">Post ID: {{ post[0] }} | User ID: {{ post[3] }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% elif query %}
+    <div class="card text-center">
+        <h3>No results found for "{{ query }}".</h3>
+        <p class="text-muted">Try different search terms or create a new post.</p>
+    </div>
+{% endif %}
+{% endblock %}

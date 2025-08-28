@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="text-center mb-3">Create New Post</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" class="form-control" required placeholder="Enter a title for your post">
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="5" class="form-control" required placeholder="Write your post content here..."></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn" style="flex: 1;">Create Post</button>
+            <a href="{{ url_for('dashboard') }}" class="btn" style="flex: 1; background-color: #f8f9fa; color: #333; border: 1px solid #ddd;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
